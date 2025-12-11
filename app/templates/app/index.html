@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Demo</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; padding: 40px; }
+        .btn {
+            padding: 12px 18px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+        .btn:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+  <h1>Resend Email Demo</h1>
+  <button class="btn" onclick="sendEmail('/simple-email/')">Send Simple Email</button><br>
+  <button class="btn" onclick="sendEmail('/html-email/')">Send HTML Email</button><br>
+  <button class="btn" onclick="sendEmail('/attachment-email/')">Send Email with Attachment</button><br>
+  <button class="btn" onclick="sendEmail('/advanced-email/')">Send Advanced Template Email</button><br>
+  <script>
+    function sendEmail(url){
+      fetch(url)
+        .then(res => res.json())
+        .then(data => console.log(data.message))
+        .catch(err => conolse.log("Error: " + err));
+    }
+  </script>
+</body>
+</html>
